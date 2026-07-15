@@ -13,7 +13,7 @@ import DonateModal from "@/components/DonateModal";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#f5f5f5" }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#f7f5f1" }}>
       <TopBanner />
       <Header />
       <main>
