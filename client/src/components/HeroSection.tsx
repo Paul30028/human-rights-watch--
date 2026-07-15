@@ -1,81 +1,89 @@
-import { Plus } from "lucide-react";
+import { Link } from "wouter";
+import { Heart } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="w-full relative" style={{ backgroundColor: "#f0f0f0" }}>
+    <section className="w-full relative" style={{ backgroundColor: "#efeae2" }}>
       <div className="max-w-[1200px] mx-auto relative">
         <div className="flex flex-col md:flex-row">
-          {/* Left: Text content */}
           <div
             className="md:w-[38%] bg-white p-7 md:p-8 flex flex-col justify-center z-10 relative"
-            style={{ minHeight: "380px" }}
+            style={{ minHeight: "400px" }}
           >
             <div className="mb-2">
               <span
                 className="text-xs font-bold uppercase tracking-wider"
-                style={{ fontFamily: "Arial, sans-serif", color: "#005b99" }}
+                style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#0d6e5f" }}
               >
-                News Release
+                Urgent Rescue
               </span>
             </div>
             <h1
-              className="text-3xl md:text-[2.1rem] font-bold leading-tight mb-4"
-              style={{ fontFamily: "Georgia, 'Times New Roman', serif", color: "#1a1a1a" }}
+              className="text-3xl md:text-[2.15rem] font-bold leading-tight mb-4"
+              style={{ fontFamily: "Fraunces, Georgia, serif", color: "#1a2e28" }}
             >
-              <a href="#" className="hover:text-blue-800 transition-colors">
-                Global Failure to Protect Right to Health in Conflict
-              </a>
+              12,000 animals need a second chance this month
             </h1>
             <p
               className="text-sm leading-relaxed mb-5"
-              style={{ fontFamily: "Arial, sans-serif", color: "#444444", lineHeight: 1.6 }}
+              style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#444444", lineHeight: 1.65 }}
             >
-              Ten years after United Nations Security Council Resolution 2286 was adopted to protect health care in armed conflict, attacks on hospitals and healthcare workers continue.
+              From street dogs in monsoon floods to abandoned cats in winter cities,
+              PawHope Global funds emergency rescue, veterinary care, and forever homes —
+              powered entirely by supporters like you.
             </p>
-            <div>
-              <a
-                href="#"
-                className="text-sm font-bold flex items-center gap-1 hover:underline"
-                style={{ fontFamily: "Arial, sans-serif", color: "#005b99" }}
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/donate"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-white font-bold text-xs uppercase tracking-wider"
+                style={{
+                  fontFamily: "DM Sans, Arial, sans-serif",
+                  backgroundColor: "#e85c00",
+                  borderRadius: "8px",
+                }}
               >
-                Feature: Attacks on Health
+                <Heart size={14} fill="white" />
+                Donate now
+              </Link>
+              <a
+                href="#stories"
+                className="text-sm font-bold flex items-center gap-1 hover:underline"
+                style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#0d6e5f" }}
+              >
+                See rescue stories
                 <span className="text-base leading-none ml-0.5">›</span>
               </a>
             </div>
           </div>
 
-          {/* Right: Hero image */}
-          <div className="md:w-[62%] relative overflow-hidden" style={{ minHeight: "380px" }}>
+          <div className="md:w-[62%] relative overflow-hidden" style={{ minHeight: "400px" }}>
             <img
-              src="https://images.unsplash.com/photo-1587502537745-84b86da1204f?w=1000&q=80"
-              alt="Conflict zone - hospital destruction"
+              src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1000&q=80"
+              alt="Rescued dog and cat waiting for a home"
               className="w-full h-full object-cover absolute inset-0"
-              style={{ minHeight: "380px" }}
+              style={{ minHeight: "400px" }}
             />
-            {/* Subtle dark overlay */}
             <div
               className="absolute inset-0"
               style={{
-                background: "linear-gradient(to right, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 50%)",
+                background: "linear-gradient(to right, rgba(15,76,58,0.25) 0%, rgba(0,0,0,0) 50%)",
               }}
             />
-
-            {/* "What is Human Rights Watch?" button */}
             <div className="absolute bottom-4 right-4 z-10">
-              <button
+              <Link
+                href="/donate"
                 className="flex items-center gap-2 text-white text-xs font-bold px-4 py-2 transition-colors"
                 style={{
-                  fontFamily: "Arial, sans-serif",
-                  backgroundColor: "rgba(0,0,0,0.55)",
+                  fontFamily: "DM Sans, Arial, sans-serif",
+                  backgroundColor: "rgba(15,76,58,0.85)",
                   border: "1px solid rgba(255,255,255,0.35)",
+                  borderRadius: "8px",
                   letterSpacing: "0.02em",
                 }}
-                onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "rgba(0,0,0,0.75)")}
-                onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "rgba(0,0,0,0.55)")}
               >
-                What is Human Rights Watch?
-                <Plus size={14} strokeWidth={2.5} />
-              </button>
+                What is PawHope Global?
+                <Heart size={14} />
+              </Link>
             </div>
           </div>
         </div>

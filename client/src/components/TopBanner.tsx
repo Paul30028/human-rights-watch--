@@ -1,38 +1,29 @@
-import { useState } from "react";
-import { X } from "lucide-react";
+import { Link } from "wouter";
 
 export default function TopBanner() {
-  const [visible, setVisible] = useState(true);
-
-  if (!visible) return null;
-
   return (
-    <div
-      className="w-full py-2 relative"
-      style={{ backgroundColor: "#005b99" }}
-    >
+    <div className="w-full py-2 relative" style={{ backgroundColor: "#0d6e5f" }}>
       <div className="max-w-[1200px] mx-auto px-4 flex items-center justify-center gap-4">
-        <a
-          href="#"
-          className="text-white text-xs hover:underline"
-          style={{ fontFamily: "Arial, sans-serif" }}
+        <span
+          className="text-white text-xs"
+          style={{ fontFamily: "DM Sans, Arial, sans-serif" }}
         >
-          Please rush an urgent gift now to help expose human rights abuses and defend justice.
-        </a>
-        <a
-          href="#"
+          Winter emergency: help us rescue abandoned pets and fund life-saving medical care worldwide.
+        </span>
+        <Link
+          href="/donate"
           className="text-white font-bold text-xs uppercase tracking-wider px-3 py-1 flex-shrink-0 transition-colors"
           style={{
-            fontFamily: "Arial, sans-serif",
+            fontFamily: "DM Sans, Arial, sans-serif",
             backgroundColor: "#e85c00",
-            borderRadius: 0,
+            borderRadius: "6px",
             letterSpacing: "0.06em",
           }}
           onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "#c94f00")}
           onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "#e85c00")}
         >
           DONATE NOW
-        </a>
+        </Link>
       </div>
     </div>
   );

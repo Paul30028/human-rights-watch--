@@ -23,7 +23,7 @@ interface SearchContextType {
 
 const SearchContext = createContext<SearchContextType | undefined>(undefined);
 
-const STORAGE_KEY = "hrw_search_history";
+const STORAGE_KEY = "pawhope_search_history";
 const MAX_HISTORY = 8;
 
 function loadSearchHistory(): string[] {
@@ -49,105 +49,119 @@ export function SearchProvider({ children }: { children: ReactNode }) {
   const [allNews, setAllNews] = useState<NewsItem[]>([
     {
       id: 1,
-      title: "Sudan: Colombians Linked to Atrocities Trained in UAE Bases",
-      image: "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=400&q=80",
-      category: "News Release",
-      date: "May 25, 2026",
-      description: "An investigation reveals that Colombian military personnel have been trained at military bases in the United Arab Emirates, with connections to documented human rights abuses in Sudan. The training program raises serious concerns about international accountability.",
-    } as NewsItem,
+      title: "Flood Rescues: 340 Dogs Saved After Monsoon in South Asia",
+      image: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&q=80",
+      category: "Rescue",
+      date: "June 10, 2026",
+      description:
+        "Rescue teams pulled hundreds of dogs from floodwaters and temporary camps. Donor-funded boats, food, and veterinary kits made the operation possible.",
+    },
     {
       id: 2,
-      title: "Bahrain: Migrant Workers, Harmed by Conflict, Get No Aid",
-      image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&q=80",
-      category: "News Release",
-      date: "June 2, 2026",
-      description: "Migrant workers in Bahrain affected by regional conflicts receive inadequate government support and humanitarian assistance. Many face exploitation and lack access to basic services and legal protections.",
+      title: "Mobile Clinic Treats 500 Street Cats in One Weekend",
+      image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&q=80",
+      category: "Program",
+      date: "June 8, 2026",
+      description:
+        "A mobile clinic offered vaccines, treatment, and spay/neuter for free-roaming cats with community caretakers.",
     },
     {
       id: 3,
-      title: "Egypt: Barriers to Work for People with Disabilities",
-      image: "https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=400&q=80",
-      category: "News Release",
-      date: "June 1, 2026",
-      description: "People with disabilities in Egypt face significant employment discrimination and structural barriers preventing them from accessing job opportunities and economic participation.",
+      title: "Puppy Mill Closure: 89 Dogs Headed to Foster Homes",
+      image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400&q=80",
+      category: "Rescue",
+      date: "June 5, 2026",
+      description:
+        "After a large breeding facility was shut down, PawHope partners provided transport, medical triage, and foster placement.",
     },
     {
       id: 4,
-      title: "Trump Administration's 'Anti-Weaponization Fund' Weaponizes Redress",
-      image: "https://images.unsplash.com/photo-1555848962-6e79363ec58f?w=400&q=80",
-      category: "News Release",
-      date: "June 1, 2026",
-      description: "Critics argue that the administration's anti-weaponization initiative undermines legitimate accountability mechanisms and prevents victims from accessing justice and remedies for human rights violations.",
+      title: "Senior Sanctuary Opens for Abandoned Older Pets",
+      image: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=400&q=80",
+      category: "Sanctuary",
+      date: "June 2, 2026",
+      description:
+        "A new sanctuary welcomes senior dogs and cats who are often overlooked in traditional shelters.",
     },
     {
       id: 5,
-      title: "China: No Justice for Tiananmen Massacre 37 Years On",
-      image: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=400&q=80",
-      category: "News Release",
-      date: "June 1, 2026",
-      description: "Decades after the 1989 Tiananmen Square incident, victims and their families continue to be denied justice, accountability, and official recognition of the events that occurred.",
+      title: "Community Spay/Neuter Drive Hits Record Numbers",
+      image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&q=80",
+      category: "Program",
+      date: "May 30, 2026",
+      description:
+        "Volunteers and veterinarians completed a record week of surgeries, reducing future overpopulation and suffering.",
     },
     {
       id: 6,
-      title: "Outspoken Critic of Mali's Junta Still Missing a Month On",
-      image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=400&q=80",
-      category: "News Release",
-      date: "June 1, 2026",
-      description: "A prominent critic of Mali's military government has been missing for over a month, raising concerns about enforced disappearances and political repression in the country.",
+      title: "Volunteers Airlift Injured Wildlife After Wildfires",
+      image: "https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=400&q=80",
+      category: "Emergency",
+      date: "May 28, 2026",
+      description:
+        "Air and ground teams moved injured animals from fire zones to partner clinics for intensive care.",
     },
     {
       id: 7,
-      title: "South Korean Same-Sex Couple Seeks Marriage Benefit",
-      image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80",
-      category: "News Release",
-      date: "May 28, 2026",
-      description: "A same-sex couple in South Korea is challenging discriminatory laws by seeking spousal benefits, highlighting ongoing legal barriers to equality and recognition of LGBTQ+ relationships.",
+      title: "Adopt-a-Thon: 1,200 Forever Homes in 48 Hours",
+      image: "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&q=80",
+      category: "Adoption",
+      date: "May 25, 2026",
+      description:
+        "A coordinated adopt-a-thon across partner shelters connected pets with families and cleared space for new rescues.",
     },
     {
       id: 8,
-      title: "Russia: LGBT Rights Groups Further Criminalized",
-      image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80",
-      category: "News Release",
-      date: "May 28, 2026",
-      description: "Russian authorities continue to expand restrictions on LGBTQ+ organizations, imposing additional criminal penalties that further marginalize and endanger sexual and gender minorities.",
+      title: "New Shelter Partnerships Across Latin America",
+      image: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&q=80",
+      category: "Partnership",
+      date: "May 22, 2026",
+      description:
+        "Expanded collaborations bring training, medical funding, and global donor support to regional shelters.",
     },
     {
       id: 9,
-      title: "Kazakhstan: Psychiatric Detention of Activist Priest",
-      image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&q=80",
-      category: "News Release",
-      date: "May 28, 2026",
-      description: "A defrocked Russian Orthodox priest and activist has been forcibly transferred to a psychiatric facility in Kazakhstan, raising concerns about misuse of mental health systems for political repression.",
+      title: "Meet Luna: From the streets to a forever home",
+      image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&q=80",
+      category: "Success Story",
+      date: "June 10, 2026",
+      description:
+        "Luna recovered from flood injuries with donor-funded surgery and found a loving home overseas.",
     },
     {
       id: 10,
-      title: "Attacks on Health",
-      image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&q=80",
-      category: "Feature",
-      date: "May 28, 2026",
-      description: "Healthcare workers and facilities face unprecedented attacks in conflict zones, threatening access to medical care and violating international humanitarian law.",
+      title: "How monthly gifts keep clinics open year-round",
+      image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400&q=80",
+      category: "Donate",
+      date: "May 20, 2026",
+      description:
+        "Reliable monthly donations allow teams to stock medicine, pay veterinary staff, and plan emergency responses.",
     },
     {
       id: 11,
-      title: "Brazil: Ensure Independent Criminal Investigations in Rio State",
-      image: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=400&q=80",
-      category: "News Release",
-      date: "May 28, 2026",
-      description: "Brazilian authorities must establish independent investigation mechanisms to address allegations of extrajudicial killings and police violence in Rio de Janeiro.",
+      title: "Street to Safety: community feeding and care",
+      image: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&q=80",
+      category: "Report",
+      date: "May 18, 2026",
+      description:
+        "A field report on how feeders, clinics, and education reduce suffering among free-roaming animals.",
     },
     {
       id: 12,
-      title: "What Rights Observers Are Watching in Armenia's Elections",
-      image: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=400&q=80",
-      category: "Dispatches",
-      date: "May 27, 2026",
-      description: "Human rights monitors are closely observing Armenia's electoral process to ensure democratic principles are upheld and citizens' rights to free and fair elections are protected.",
+      title: "Donor Impact Report 2025",
+      image: "https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=400&q=80",
+      category: "Report",
+      date: "May 15, 2026",
+      description:
+        "Transparent breakdown of where gifts went — rescues funded, surgeries performed, and homes found.",
     },
   ] as NewsItem[]);
 
   const filteredNews = searchQuery.trim()
     ? allNews.filter((item) =>
-        item.title.toLowerCase().includes(searchQuery.toLowerCase())
+        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (item.description?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false) ||
+        (item.category?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false)
       )
     : allNews;
 
@@ -155,9 +169,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
     const trimmedQuery = query.trim();
     if (!trimmedQuery) return;
 
-    // Remove if already exists
     const filtered = searchHistory.filter((item) => item !== trimmedQuery);
-    // Add to front
     const updated = [trimmedQuery, ...filtered].slice(0, MAX_HISTORY);
     setSearchHistory(updated);
     saveSearchHistory(updated);

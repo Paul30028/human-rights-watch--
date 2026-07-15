@@ -1,62 +1,65 @@
 const spotlightMain = {
-  title: "Kazakhstan: Psychiatric Detention of Activist Priest",
-  date: "May 28, 2026",
-  category: "News Release",
+  title: "Meet Luna: From the streets to a forever home",
+  date: "June 10, 2026",
+  category: "Success Story",
   description:
-    "Kazakhstan authorities on May 25, 2026, forcibly transferred a defrocked Russian Orthodox priest, Yakov Vorontsov, to a psychiatric facility outside Almaty, Human Rights Watch said today. A Kazakhstan court on May 18 had ordered his transfer from pretrial detention, where he had been held since February on dubious drug-related criminal charges.",
-  image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&q=80",
+    "Luna was found injured and alone after a flood destroyed her neighborhood. With emergency surgery funded by donors and weeks of foster care, she is now healthy, vaccinated, and adopted by a family in Portugal. Stories like Luna's are possible because supporters give from every corner of the world.",
+  image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=800&q=80",
 };
 
 const spotlightSide = [
   {
     id: 1,
-    date: "May 28, 2026",
-    category: "Feature",
-    title: "Attacks on Health",
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=300&q=80",
+    date: "June 8, 2026",
+    category: "Program",
+    title: "Free Spay/Neuter Week in Nairobi",
+    image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=300&q=80",
   },
   {
     id: 2,
-    date: "May 28, 2026",
-    category: "News Release",
-    title: "Brazil: Ensure Independent Criminal Investigations in Rio State",
-    image: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=300&q=80",
+    date: "June 5, 2026",
+    category: "Rescue",
+    title: "Brazil Team Pulls 60 Dogs from Abandoned Kennel",
+    image: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=300&q=80",
   },
   {
     id: 3,
-    date: "May 27, 2026",
-    category: "Dispatches",
-    title: "What Rights Observers Are Watching in Armenia's Elections",
-    image: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=300&q=80",
+    date: "June 2, 2026",
+    category: "Update",
+    title: "What Donors Funded This Spring",
+    image: "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=300&q=80",
   },
   {
     id: 4,
-    date: "May 27, 2026",
-    category: "Dispatches",
-    title: "US Court Rules to Protect Immigrant Domestic Violence Survivors",
-    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=300&q=80",
+    date: "May 28, 2026",
+    category: "Education",
+    title: "Teaching Kids Responsible Pet Care",
+    image: "https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=300&q=80",
   },
 ];
 
 export default function Spotlight() {
   return (
-    <section className="w-full py-8" style={{ backgroundColor: "white", borderBottom: "1px solid #e5e5e5" }}>
+    <section
+      id="rescue"
+      className="w-full py-8"
+      style={{ backgroundColor: "white", borderBottom: "1px solid #e8e2d9" }}
+    >
       <div className="max-w-[1200px] mx-auto px-4">
         <h2
           className="text-xl font-bold pb-1.5 mb-5 inline-block"
           style={{
-            fontFamily: "Arial, sans-serif",
-            color: "#1a1a1a",
-            borderBottom: "2px solid #005b99",
+            fontFamily: "DM Sans, Arial, sans-serif",
+            color: "#1a2e28",
+            borderBottom: "2px solid #0d6e5f",
           }}
         >
           Spotlight
         </h2>
 
         <div className="flex flex-col md:flex-row gap-6">
-          {/* Main spotlight item */}
           <div className="md:w-[55%]">
-            <a href="#" className="block overflow-hidden mb-3 group">
+            <a href="#" className="block overflow-hidden mb-3 group" style={{ borderRadius: "10px" }}>
               <img
                 src={spotlightMain.image}
                 alt={spotlightMain.title}
@@ -65,48 +68,45 @@ export default function Spotlight() {
               />
             </a>
             <div className="flex items-center gap-2 mb-2">
-              <span
-                className="text-xs"
-                style={{ fontFamily: "Arial, sans-serif", color: "#888" }}
-              >
+              <span className="text-xs" style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#888" }}>
                 {spotlightMain.date}
               </span>
               <span style={{ color: "#ccc" }}>|</span>
               <span
                 className="text-xs font-bold"
-                style={{ fontFamily: "Arial, sans-serif", color: "#005b99" }}
+                style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#0d6e5f" }}
               >
                 {spotlightMain.category}
               </span>
             </div>
             <h3
               className="text-2xl font-bold mb-3 leading-tight"
-              style={{ fontFamily: "Georgia, 'Times New Roman', serif", color: "#1a1a1a" }}
+              style={{ fontFamily: "Fraunces, Georgia, serif", color: "#1a2e28" }}
             >
-              <a
-                href="#"
-                className="hover:text-blue-800 transition-colors"
-              >
+              <a href="#" className="hover:text-emerald-800 transition-colors">
                 {spotlightMain.title}
               </a>
             </h3>
             <p
               className="text-sm leading-relaxed"
-              style={{ fontFamily: "Arial, sans-serif", color: "#444", lineHeight: 1.65 }}
+              style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#444", lineHeight: 1.65 }}
             >
               {spotlightMain.description}
             </p>
           </div>
 
-          {/* Side items */}
           <div className="md:w-[45%] flex flex-col">
             {spotlightSide.map((item, idx) => (
               <div
                 key={item.id}
                 className="flex gap-3 py-3"
-                style={{ borderBottom: idx < spotlightSide.length - 1 ? "1px solid #e5e5e5" : "none" }}
+                style={{ borderBottom: idx < spotlightSide.length - 1 ? "1px solid #e8e2d9" : "none" }}
               >
-                <a href="#" className="flex-shrink-0 overflow-hidden" style={{ width: "96px", height: "64px" }}>
+                <a
+                  href="#"
+                  className="flex-shrink-0 overflow-hidden"
+                  style={{ width: "96px", height: "64px", borderRadius: "6px" }}
+                >
                   <img
                     src={item.image}
                     alt={item.title}
@@ -115,24 +115,21 @@ export default function Spotlight() {
                 </a>
                 <div className="flex flex-col justify-center">
                   <div className="flex items-center gap-1.5 mb-1">
-                    <span
-                      className="text-xs"
-                      style={{ fontFamily: "Arial, sans-serif", color: "#888" }}
-                    >
+                    <span className="text-xs" style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#888" }}>
                       {item.date}
                     </span>
                     <span style={{ color: "#ddd", fontSize: "10px" }}>|</span>
                     <span
                       className="text-xs font-bold"
-                      style={{ fontFamily: "Arial, sans-serif", color: "#005b99" }}
+                      style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#0d6e5f" }}
                     >
                       {item.category}
                     </span>
                   </div>
                   <a
                     href="#"
-                    className="text-sm font-bold leading-snug hover:text-blue-800 transition-colors"
-                    style={{ fontFamily: "Georgia, 'Times New Roman', serif", color: "#1a1a1a", lineHeight: 1.4 }}
+                    className="text-sm font-bold leading-snug hover:text-emerald-800 transition-colors"
+                    style={{ fontFamily: "Fraunces, Georgia, serif", color: "#1a2e28", lineHeight: 1.4 }}
                   >
                     {item.title}
                   </a>
@@ -143,7 +140,7 @@ export default function Spotlight() {
               <a
                 href="#"
                 className="text-sm font-bold flex items-center gap-1 hover:underline"
-                style={{ fontFamily: "Arial, sans-serif", color: "#005b99" }}
+                style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#0d6e5f" }}
               >
                 See more <span>›</span>
               </a>
