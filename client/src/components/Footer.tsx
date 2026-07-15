@@ -79,18 +79,17 @@ export default function Footer() {
               </div>
             </div>
 
-            <Link href="/">
-              <a
-                className="flex items-center gap-2 text-white font-bold px-3 py-2.5"
-                style={{
-                  fontFamily: "Fraunces, Georgia, serif",
-                  backgroundColor: "#0d6e5f",
-                  borderRadius: "10px",
-                }}
-              >
-                <PawPrint size={18} />
-                <span style={{ fontSize: "0.85rem" }}>PawHope</span>
-              </a>
+            <Link
+              href="/"
+              className="flex items-center gap-2 text-white font-bold px-3 py-2.5"
+              style={{
+                fontFamily: "Fraunces, Georgia, serif",
+                backgroundColor: "#0d6e5f",
+                borderRadius: "10px",
+              }}
+            >
+              <PawPrint size={18} />
+              <span style={{ fontSize: "0.85rem" }}>PawHope</span>
             </Link>
           </div>
         </div>

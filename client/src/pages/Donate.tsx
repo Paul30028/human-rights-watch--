@@ -107,7 +107,6 @@ export default function Donate() {
       return;
     }
     setSubmitting(true);
-    // Demo checkout — wire Stripe/PayPal keys here for production
     setTimeout(() => {
       setSubmitting(false);
       setDone(true);
@@ -147,13 +146,16 @@ export default function Donate() {
               records the intent locally — connect Stripe or PayPal to process real payments.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link href="/">
-                <a
-                  className="inline-block px-6 py-2.5 text-sm font-bold uppercase tracking-wider text-white"
-                  style={{ backgroundColor: "#0d6e5f", borderRadius: "8px", fontFamily: "DM Sans, Arial, sans-serif" }}
-                >
-                  Back to home
-                </a>
+              <Link
+                href="/"
+                className="inline-block px-6 py-2.5 text-sm font-bold uppercase tracking-wider text-white"
+                style={{
+                  backgroundColor: "#0d6e5f",
+                  borderRadius: "8px",
+                  fontFamily: "DM Sans, Arial, sans-serif",
+                }}
+              >
+                Back to home
               </Link>
               <button
                 type="button"
@@ -195,7 +197,10 @@ export default function Donate() {
             >
               Give hope to animals in need
             </h1>
-            <p className="max-w-2xl mx-auto text-white/85 text-sm md:text-base" style={{ fontFamily: "DM Sans, Arial, sans-serif" }}>
+            <p
+              className="max-w-2xl mx-auto text-white/85 text-sm md:text-base"
+              style={{ fontFamily: "DM Sans, Arial, sans-serif" }}
+            >
               Donate in your local currency. We accept gifts from supporters worldwide to fund
               rescue, medical care, and forever homes.
             </p>
@@ -204,13 +209,11 @@ export default function Donate() {
 
         <div className="max-w-[1100px] mx-auto px-4 py-10">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-            {/* Form */}
             <form
               onSubmit={handleSubmit}
               className="lg:col-span-3 bg-white p-6 md:p-8 shadow-sm"
               style={{ borderRadius: "12px" }}
             >
-              {/* Frequency */}
               <div className="flex gap-2 mb-6 p-1" style={{ backgroundColor: "#f0ebe3", borderRadius: "10px" }}>
                 {(
                   [
@@ -235,8 +238,10 @@ export default function Donate() {
                 ))}
               </div>
 
-              {/* Currency */}
-              <label className="block mb-2 text-xs font-bold uppercase tracking-wider" style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}>
+              <label
+                className="block mb-2 text-xs font-bold uppercase tracking-wider"
+                style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}
+              >
                 Currency
               </label>
               <select
@@ -255,8 +260,10 @@ export default function Donate() {
                 ))}
               </select>
 
-              {/* Amounts */}
-              <label className="block mb-2 text-xs font-bold uppercase tracking-wider" style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}>
+              <label
+                className="block mb-2 text-xs font-bold uppercase tracking-wider"
+                style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}
+              >
                 Select amount
               </label>
               <div className="grid grid-cols-3 gap-2 mb-3">
@@ -307,8 +314,10 @@ export default function Donate() {
                 />
               </div>
 
-              {/* Payment method */}
-              <label className="block mb-2 text-xs font-bold uppercase tracking-wider" style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}>
+              <label
+                className="block mb-2 text-xs font-bold uppercase tracking-wider"
+                style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}
+              >
                 Payment method
               </label>
               <div className="grid grid-cols-2 gap-2 mb-6">
@@ -337,10 +346,12 @@ export default function Donate() {
                 })}
               </div>
 
-              {/* Donor info */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                 <div>
-                  <label className="block mb-1 text-xs font-bold" style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}>
+                  <label
+                    className="block mb-1 text-xs font-bold"
+                    style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}
+                  >
                     Full name
                   </label>
                   <input
@@ -353,7 +364,10 @@ export default function Donate() {
                   />
                 </div>
                 <div>
-                  <label className="block mb-1 text-xs font-bold" style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}>
+                  <label
+                    className="block mb-1 text-xs font-bold"
+                    style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}
+                  >
                     Email *
                   </label>
                   <input
@@ -368,7 +382,10 @@ export default function Donate() {
                 </div>
               </div>
               <div className="mb-3">
-                <label className="block mb-1 text-xs font-bold" style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}>
+                <label
+                  className="block mb-1 text-xs font-bold"
+                  style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}
+                >
                   Country / region
                 </label>
                 <input
@@ -381,7 +398,10 @@ export default function Donate() {
                 />
               </div>
               <div className="mb-4">
-                <label className="block mb-1 text-xs font-bold" style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}>
+                <label
+                  className="block mb-1 text-xs font-bold"
+                  style={{ color: "#666", fontFamily: "DM Sans, Arial, sans-serif" }}
+                >
                   Message to the rescue team
                 </label>
                 <textarea
@@ -393,7 +413,10 @@ export default function Donate() {
                   style={{ borderRadius: "8px", fontFamily: "DM Sans, Arial, sans-serif" }}
                 />
               </div>
-              <label className="flex items-center gap-2 mb-6 text-sm cursor-pointer" style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#444" }}>
+              <label
+                className="flex items-center gap-2 mb-6 text-sm cursor-pointer"
+                style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#444" }}
+              >
                 <input
                   type="checkbox"
                   checked={anonymous}
@@ -418,13 +441,15 @@ export default function Donate() {
                   : `Donate ${amountLocal > 0 ? formatAmount(amountLocal, currency) : ""}${frequency === "monthly" ? " / month" : ""}`}
               </button>
 
-              <p className="mt-4 flex items-center justify-center gap-1.5 text-xs" style={{ color: "#888", fontFamily: "DM Sans, Arial, sans-serif" }}>
+              <p
+                className="mt-4 flex items-center justify-center gap-1.5 text-xs"
+                style={{ color: "#888", fontFamily: "DM Sans, Arial, sans-serif" }}
+              >
                 <Lock size={12} />
                 Secure checkout · SSL encrypted · Accepted worldwide
               </p>
             </form>
 
-            {/* Sidebar */}
             <aside className="lg:col-span-2 space-y-4">
               <div className="bg-white p-6 shadow-sm" style={{ borderRadius: "12px" }}>
                 <h2
@@ -434,7 +459,10 @@ export default function Donate() {
                   Your impact
                 </h2>
                 {amountLocal > 0 ? (
-                  <p className="text-sm leading-relaxed" style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#444" }}>
+                  <p
+                    className="text-sm leading-relaxed"
+                    style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#444" }}
+                  >
                     <strong style={{ color: "#0d6e5f" }}>{formatAmount(amountLocal, currency)}</strong>
                     {frequency === "monthly" ? " each month " : " "}
                     {impact.text}.
@@ -453,7 +481,9 @@ export default function Donate() {
                     >
                       <Heart size={14} className="flex-shrink-0 mt-0.5" style={{ color: "#e85c00" }} />
                       <span>
-                        <strong>{formatAmount(convertFromUsd(i.usd, currency.rate, currency.code), currency)}</strong>
+                        <strong>
+                          {formatAmount(convertFromUsd(i.usd, currency.rate, currency.code), currency)}
+                        </strong>
                         {" — "}{i.text}
                       </span>
                     </li>
@@ -468,7 +498,10 @@ export default function Donate() {
                     Why donate globally?
                   </h3>
                 </div>
-                <ul className="space-y-2 text-sm text-white/85" style={{ fontFamily: "DM Sans, Arial, sans-serif" }}>
+                <ul
+                  className="space-y-2 text-sm text-white/85"
+                  style={{ fontFamily: "DM Sans, Arial, sans-serif" }}
+                >
                   <li>· Multi-currency gifts from 10 major currencies</li>
                   <li>· Card, PayPal, Apple Pay & Google Pay ready</li>
                   <li>· Funds rescue networks across 40+ countries</li>
@@ -477,7 +510,10 @@ export default function Donate() {
               </div>
 
               <div className="bg-white p-6 shadow-sm" style={{ borderRadius: "12px" }}>
-                <p className="text-xs leading-relaxed" style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#777" }}>
+                <p
+                  className="text-xs leading-relaxed"
+                  style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#777" }}
+                >
                   <strong>Production note:</strong> This form is a full UI demo. To accept real
                   payments, connect Stripe Checkout / Payment Intents (or PayPal) with your keys
                   and replace the simulated submit handler in <code>Donate.tsx</code>.

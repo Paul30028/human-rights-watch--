@@ -60,6 +60,14 @@ export default function Header() {
 
   const languages = ["العربية", "简中", "繁中", "Français", "Deutsch", "日本語", "Português", "Русский", "Español"];
 
+  const navLinkStyle = {
+    fontFamily: "DM Sans, Arial, sans-serif",
+    fontSize: "0.78rem",
+    fontWeight: 600,
+    textTransform: "uppercase" as const,
+    letterSpacing: "0.04em",
+  };
+
   return (
     <header className="w-full sticky top-0 z-40">
       <div style={{ backgroundColor: "#0f4c3a" }} className="w-full">
@@ -120,7 +128,7 @@ export default function Header() {
                       }}
                       placeholder="Search rescues, pets, stories…"
                       className="px-2 py-1 text-sm text-gray-800 outline-none w-56"
-                      style={{ fontFamily: "DM Sans, Arial, sans-serif", borderRadius: 0 }}
+                      style={{ fontFamily: "DM Sans, Arial, sans-serif" }}
                     />
                     <button type="submit" className="px-2 text-gray-600 hover:text-gray-900 h-full">
                       <Search size={13} />
@@ -163,70 +171,64 @@ export default function Header() {
       </div>
 
       <div style={{ backgroundColor: "#0f4c3a" }} className="w-full border-t border-white/10">
-        <div
-          className="max-w-[1200px] mx-auto px-4 flex items-center"
-          style={{ height: "56px" }}
-        >
-          <Link href="/">
-            <a className="flex-shrink-0 mr-5 flex items-center gap-2">
+        <div className="max-w-[1200px] mx-auto px-4 flex items-center" style={{ height: "56px" }}>
+          <Link
+            href="/"
+            className="flex-shrink-0 mr-5 flex items-center gap-2"
+          >
+            <div
+              className="flex items-center justify-center"
+              style={{
+                background: "#e85c00",
+                color: "white",
+                width: "36px",
+                height: "36px",
+                borderRadius: "10px",
+              }}
+            >
+              <PawPrint size={20} />
+            </div>
+            <div
+              style={{
+                color: "white",
+                fontFamily: "Fraunces, Georgia, serif",
+                fontSize: "1.05rem",
+                fontWeight: 700,
+                lineHeight: 1.15,
+              }}
+            >
+              <div>PawHope</div>
               <div
-                className="flex items-center justify-center"
                 style={{
-                  background: "#e85c00",
-                  color: "white",
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "10px",
+                  fontSize: "0.65rem",
+                  fontFamily: "DM Sans, Arial, sans-serif",
+                  fontWeight: 500,
+                  letterSpacing: "0.12em",
+                  opacity: 0.85,
                 }}
               >
-                <PawPrint size={20} />
+                GLOBAL
               </div>
-              <div
-                style={{
-                  color: "white",
-                  fontFamily: "Fraunces, Georgia, serif",
-                  fontSize: "1.05rem",
-                  fontWeight: 700,
-                  lineHeight: 1.15,
-                }}
-              >
-                <div>PawHope</div>
-                <div style={{ fontSize: "0.65rem", fontFamily: "DM Sans, Arial, sans-serif", fontWeight: 500, letterSpacing: "0.12em", opacity: 0.85 }}>
-                  GLOBAL
-                </div>
-              </div>
-            </a>
+            </div>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-0 flex-1">
             {navItems.map((item) =>
-              item.href.startsWith("/") ? (
-                <Link key={item.label} href={item.href}>
-                  <a
-                    className="flex items-center gap-0.5 px-2.5 py-1 text-white hover:text-amber-200 transition-colors whitespace-nowrap"
-                    style={{
-                      fontFamily: "DM Sans, Arial, sans-serif",
-                      fontSize: "0.78rem",
-                      fontWeight: 600,
-                      textTransform: "uppercase",
-                      letterSpacing: "0.04em",
-                    }}
-                  >
-                    {item.label}
-                  </a>
+              item.href.startsWith("/") && !item.href.includes("#") ? (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="flex items-center gap-0.5 px-2.5 py-1 text-white hover:text-amber-200 transition-colors whitespace-nowrap"
+                  style={navLinkStyle}
+                >
+                  {item.label}
                 </Link>
               ) : (
                 <a
                   key={item.label}
                   href={item.href}
                   className="flex items-center gap-0.5 px-2.5 py-1 text-white hover:text-amber-200 transition-colors whitespace-nowrap"
-                  style={{
-                    fontFamily: "DM Sans, Arial, sans-serif",
-                    fontSize: "0.78rem",
-                    fontWeight: 600,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.04em",
-                  }}
+                  style={navLinkStyle}
                 >
                   {item.label}
                   {item.label === "Programs" && <ChevronDown size={11} strokeWidth={2.5} />}
@@ -235,21 +237,20 @@ export default function Header() {
             )}
           </nav>
 
-          <Link href="/donate">
-            <a
-              className="ml-auto whitespace-nowrap hidden md:block px-4 py-2 text-white font-bold text-sm uppercase tracking-wider transition-colors"
-              style={{
-                fontFamily: "DM Sans, Arial, sans-serif",
-                backgroundColor: "#e85c00",
-                borderRadius: "8px",
-                fontSize: "0.82rem",
-                letterSpacing: "0.05em",
-              }}
-              onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "#c94f00")}
-              onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "#e85c00")}
-            >
-              DONATE NOW
-            </a>
+          <Link
+            href="/donate"
+            className="ml-auto whitespace-nowrap hidden md:block px-4 py-2 text-white font-bold text-sm uppercase tracking-wider transition-colors"
+            style={{
+              fontFamily: "DM Sans, Arial, sans-serif",
+              backgroundColor: "#e85c00",
+              borderRadius: "8px",
+              fontSize: "0.82rem",
+              letterSpacing: "0.05em",
+            }}
+            onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "#c94f00")}
+            onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "#e85c00")}
+          >
+            DONATE NOW
           </Link>
 
           <button
@@ -302,15 +303,15 @@ export default function Header() {
         <div style={{ backgroundColor: "#0f4c3a" }} className="lg:hidden w-full border-t border-white/10">
           <div className="px-4 py-3 flex flex-col gap-1">
             {navItems.map((item) =>
-              item.href.startsWith("/") ? (
-                <Link key={item.label} href={item.href}>
-                  <a
-                    className="flex items-center justify-between text-white py-2.5 border-b border-white/10 text-left"
-                    style={{ fontFamily: "DM Sans, Arial, sans-serif", fontSize: "0.875rem", fontWeight: 600 }}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {item.label}
-                  </a>
+              item.href.startsWith("/") && !item.href.includes("#") ? (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="flex items-center justify-between text-white py-2.5 border-b border-white/10 text-left"
+                  style={{ fontFamily: "DM Sans, Arial, sans-serif", fontSize: "0.875rem", fontWeight: 600 }}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.label}
                 </Link>
               ) : (
                 <a
@@ -318,19 +319,23 @@ export default function Header() {
                   href={item.href}
                   className="flex items-center justify-between text-white py-2.5 border-b border-white/10 text-left"
                   style={{ fontFamily: "DM Sans, Arial, sans-serif", fontSize: "0.875rem", fontWeight: 600 }}
+                  onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.label}
                 </a>
               )
             )}
-            <Link href="/donate">
-              <a
-                className="mt-3 text-center py-2.5 text-white font-bold text-sm uppercase tracking-wider block"
-                style={{ fontFamily: "DM Sans, Arial, sans-serif", backgroundColor: "#e85c00", borderRadius: "8px" }}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                DONATE NOW
-              </a>
+            <Link
+              href="/donate"
+              className="mt-3 text-center py-2.5 text-white font-bold text-sm uppercase tracking-wider block"
+              style={{
+                fontFamily: "DM Sans, Arial, sans-serif",
+                backgroundColor: "#e85c00",
+                borderRadius: "8px",
+              }}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              DONATE NOW
             </Link>
           </div>
         </div>

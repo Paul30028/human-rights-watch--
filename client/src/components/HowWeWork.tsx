@@ -40,20 +40,19 @@ export default function HowWeWork() {
               </p>
             </div>
 
-            <Link href="/donate">
-              <a
-                className="mt-6 inline-block px-5 py-2.5 text-white font-bold text-xs uppercase tracking-wider transition-colors"
-                style={{
-                  fontFamily: "DM Sans, Arial, sans-serif",
-                  backgroundColor: "#0d6e5f",
-                  borderRadius: "8px",
-                  letterSpacing: "0.08em",
-                }}
-                onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "#0a564a")}
-                onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "#0d6e5f")}
-              >
-                FUND A RESCUE
-              </a>
+            <Link
+              href="/donate"
+              className="mt-6 inline-block px-5 py-2.5 text-white font-bold text-xs uppercase tracking-wider transition-colors"
+              style={{
+                fontFamily: "DM Sans, Arial, sans-serif",
+                backgroundColor: "#0d6e5f",
+                borderRadius: "8px",
+                letterSpacing: "0.08em",
+              }}
+              onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "#0a564a")}
+              onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "#0d6e5f")}
+            >
+              FUND A RESCUE
             </Link>
           </div>
 

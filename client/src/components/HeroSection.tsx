@@ -22,9 +22,7 @@ export default function HeroSection() {
               className="text-3xl md:text-[2.15rem] font-bold leading-tight mb-4"
               style={{ fontFamily: "Fraunces, Georgia, serif", color: "#1a2e28" }}
             >
-              <a href="#" className="hover:text-emerald-800 transition-colors">
-                12,000 animals need a second chance this month
-              </a>
+              12,000 animals need a second chance this month
             </h1>
             <p
               className="text-sm leading-relaxed mb-5"
@@ -35,18 +33,17 @@ export default function HeroSection() {
               powered entirely by supporters like you.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/donate">
-                <a
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-white font-bold text-xs uppercase tracking-wider"
-                  style={{
-                    fontFamily: "DM Sans, Arial, sans-serif",
-                    backgroundColor: "#e85c00",
-                    borderRadius: "8px",
-                  }}
-                >
-                  <Heart size={14} fill="white" />
-                  Donate now
-                </a>
+              <Link
+                href="/donate"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-white font-bold text-xs uppercase tracking-wider"
+                style={{
+                  fontFamily: "DM Sans, Arial, sans-serif",
+                  backgroundColor: "#e85c00",
+                  borderRadius: "8px",
+                }}
+              >
+                <Heart size={14} fill="white" />
+                Donate now
               </Link>
               <a
                 href="#stories"
@@ -73,20 +70,19 @@ export default function HeroSection() {
               }}
             />
             <div className="absolute bottom-4 right-4 z-10">
-              <Link href="/donate">
-                <a
-                  className="flex items-center gap-2 text-white text-xs font-bold px-4 py-2 transition-colors"
-                  style={{
-                    fontFamily: "DM Sans, Arial, sans-serif",
-                    backgroundColor: "rgba(15,76,58,0.85)",
-                    border: "1px solid rgba(255,255,255,0.35)",
-                    borderRadius: "8px",
-                    letterSpacing: "0.02em",
-                  }}
-                >
-                  What is PawHope Global?
-                  <Heart size={14} />
-                </a>
+              <Link
+                href="/donate"
+                className="flex items-center gap-2 text-white text-xs font-bold px-4 py-2 transition-colors"
+                style={{
+                  fontFamily: "DM Sans, Arial, sans-serif",
+                  backgroundColor: "rgba(15,76,58,0.85)",
+                  border: "1px solid rgba(255,255,255,0.35)",
+                  borderRadius: "8px",
+                  letterSpacing: "0.02em",
+                }}
+              >
+                What is PawHope Global?
+                <Heart size={14} />
               </Link>
             </div>
           </div>

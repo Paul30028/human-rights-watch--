@@ -18,33 +18,31 @@ export default function DonateBanner() {
           Give once or monthly — in your local currency.
         </p>
         <div className="flex items-center justify-center gap-4 flex-wrap">
-          <Link href="/donate">
-            <a
-              className="px-8 py-3 font-bold text-sm uppercase tracking-wider text-white transition-colors"
-              style={{
-                fontFamily: "DM Sans, Arial, sans-serif",
-                backgroundColor: "#e85c00",
-                borderRadius: "8px",
-              }}
-              onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "#c94f00")}
-              onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "#e85c00")}
-            >
-              GIVE MONTHLY
-            </a>
+          <Link
+            href="/donate"
+            className="px-8 py-3 font-bold text-sm uppercase tracking-wider text-white transition-colors"
+            style={{
+              fontFamily: "DM Sans, Arial, sans-serif",
+              backgroundColor: "#e85c00",
+              borderRadius: "8px",
+            }}
+            onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "#c94f00")}
+            onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "#e85c00")}
+          >
+            GIVE MONTHLY
           </Link>
-          <Link href="/donate">
-            <a
-              className="px-8 py-3 font-bold text-sm uppercase tracking-wider text-white transition-colors"
-              style={{
-                fontFamily: "DM Sans, Arial, sans-serif",
-                border: "2px solid white",
-                borderRadius: "8px",
-              }}
-              onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.1)")}
-              onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
-            >
-              MAKE A ONE-TIME GIFT
-            </a>
+          <Link
+            href="/donate"
+            className="px-8 py-3 font-bold text-sm uppercase tracking-wider text-white transition-colors"
+            style={{
+              fontFamily: "DM Sans, Arial, sans-serif",
+              border: "2px solid white",
+              borderRadius: "8px",
+            }}
+            onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.1)")}
+            onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
+          >
+            MAKE A ONE-TIME GIFT
           </Link>
         </div>
       </div>

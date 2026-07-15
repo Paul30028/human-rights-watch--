@@ -74,21 +74,20 @@ export default function DonateModal() {
             Right now, shelters and street teams need food, medicine, and transport.
             Donate from anywhere in the world — multi-currency, monthly or one-time.
           </p>
-          <Link href="/donate">
-            <a
-              className="inline-block px-7 py-2.5 text-white font-bold text-sm uppercase tracking-wider transition-colors"
-              style={{
-                fontFamily: "DM Sans, Arial, sans-serif",
-                backgroundColor: "#e85c00",
-                borderRadius: "8px",
-                letterSpacing: "0.08em",
-              }}
-              onClick={() => setOpen(false)}
-              onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "#c94f00")}
-              onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "#e85c00")}
-            >
-              DONATE
-            </a>
+          <Link
+            href="/donate"
+            className="inline-block px-7 py-2.5 text-white font-bold text-sm uppercase tracking-wider transition-colors"
+            style={{
+              fontFamily: "DM Sans, Arial, sans-serif",
+              backgroundColor: "#e85c00",
+              borderRadius: "8px",
+              letterSpacing: "0.08em",
+            }}
+            onClick={() => setOpen(false)}
+            onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "#c94f00")}
+            onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "#e85c00")}
+          >
+            DONATE
           </Link>
         </div>
       </div>
