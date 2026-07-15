@@ -1,69 +1,74 @@
+import { Link } from "wouter";
+
 export default function HowWeWork() {
   const stats = [
-    { number: "80", label: "nationalities represented" },
-    { number: "100+", label: "countries worked on" },
-    { number: "400+", label: "global audience members" },
+    { number: "40+", label: "countries with active rescues" },
+    { number: "85k", label: "animals helped last year" },
+    { number: "12k", label: "volunteers worldwide" },
     { number: "0%", label: "government funding" },
   ];
 
   return (
-    <section className="w-full py-10" style={{ backgroundColor: "#f5f5f5", borderBottom: "1px solid #e5e5e5" }}>
+    <section
+      id="impact"
+      className="w-full py-10"
+      style={{ backgroundColor: "#f7f5f1", borderBottom: "1px solid #e8e2d9" }}
+    >
       <div className="max-w-[1200px] mx-auto px-4">
         <div className="flex flex-col md:flex-row gap-10">
-          {/* Left: Description */}
           <div className="md:w-[55%]">
             <h2
               className="text-xl font-bold pb-1.5 mb-5 inline-block"
               style={{
-                fontFamily: "Arial, sans-serif",
-                color: "#1a1a1a",
-                borderBottom: "2px solid #005b99",
+                fontFamily: "DM Sans, Arial, sans-serif",
+                color: "#1a2e28",
+                borderBottom: "2px solid #0d6e5f",
               }}
             >
-              How We Work
+              How We Help
             </h2>
 
             <div className="space-y-4">
-              <p style={{ fontFamily: "Arial, sans-serif", fontSize: "0.9rem", color: "#333", lineHeight: 1.65 }}>
-                <strong>Investigate:</strong> We investigate human rights abuses globally.
+              <p style={{ fontFamily: "DM Sans, Arial, sans-serif", fontSize: "0.9rem", color: "#333", lineHeight: 1.65 }}>
+                <strong>Rescue:</strong> We partner with local shelters and street teams to pull animals from danger — floods, abuse, neglect, and overcrowded facilities.
               </p>
-              <p style={{ fontFamily: "Arial, sans-serif", fontSize: "0.9rem", color: "#333", lineHeight: 1.65 }}>
-                <strong>Expose:</strong> We publish our findings, share the stories of those affected by abuses, and speak out against injustice.
+              <p style={{ fontFamily: "DM Sans, Arial, sans-serif", fontSize: "0.9rem", color: "#333", lineHeight: 1.65 }}>
+                <strong>Heal:</strong> Your gifts fund surgery, vaccines, nutrition, and rehabilitation so every animal can recover with dignity.
               </p>
-              <p style={{ fontFamily: "Arial, sans-serif", fontSize: "0.9rem", color: "#333", lineHeight: 1.65 }}>
-                <strong>Change:</strong> We mobilize the public and press governments to enforce rights-respecting laws, change policy, and deliver justice.
+              <p style={{ fontFamily: "DM Sans, Arial, sans-serif", fontSize: "0.9rem", color: "#333", lineHeight: 1.65 }}>
+                <strong>Home:</strong> We place pets with foster and forever families, and support communities with spay/neuter and education programs.
               </p>
             </div>
 
-            <a
-              href="#"
-              className="mt-6 inline-block px-5 py-2.5 text-white font-bold text-xs uppercase tracking-wider transition-colors"
-              style={{
-                fontFamily: "Arial, sans-serif",
-                backgroundColor: "#005b99",
-                borderRadius: 0,
-                letterSpacing: "0.08em",
-              }}
-              onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "#003d6b")}
-              onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "#005b99")}
-            >
-              LEARN MORE
-            </a>
+            <Link href="/donate">
+              <a
+                className="mt-6 inline-block px-5 py-2.5 text-white font-bold text-xs uppercase tracking-wider transition-colors"
+                style={{
+                  fontFamily: "DM Sans, Arial, sans-serif",
+                  backgroundColor: "#0d6e5f",
+                  borderRadius: "8px",
+                  letterSpacing: "0.08em",
+                }}
+                onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "#0a564a")}
+                onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "#0d6e5f")}
+              >
+                FUND A RESCUE
+              </a>
+            </Link>
           </div>
 
-          {/* Right: Stats */}
           <div className="md:w-[45%] grid grid-cols-2 gap-8">
             {stats.map((stat) => (
               <div key={stat.label} className="flex flex-col">
                 <span
                   className="text-4xl font-bold"
-                  style={{ fontFamily: "Arial, sans-serif", color: "#1a1a1a" }}
+                  style={{ fontFamily: "Fraunces, Georgia, serif", color: "#0d6e5f" }}
                 >
                   {stat.number}
                 </span>
                 <span
                   className="text-sm mt-1"
-                  style={{ fontFamily: "Arial, sans-serif", color: "#666" }}
+                  style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#666" }}
                 >
                   {stat.label}
                 </span>
