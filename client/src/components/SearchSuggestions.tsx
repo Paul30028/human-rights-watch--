@@ -9,16 +9,15 @@ interface SearchSuggestionsProps {
   onClose: () => void;
 }
 
-// 热门搜索词
 const POPULAR_SEARCHES = [
-  "Sudan",
-  "China",
-  "Russia",
-  "LGBT Rights",
-  "Elections",
-  "Conflict",
-  "Justice",
-  "Accountability",
+  "Rescue",
+  "Adoption",
+  "Cats",
+  "Dogs",
+  "Donate",
+  "Flood",
+  "Spay",
+  "Foster",
 ];
 
 export default function SearchSuggestions({
@@ -29,10 +28,8 @@ export default function SearchSuggestions({
 }: SearchSuggestionsProps) {
   const { allNews } = useSearch();
 
-  // 计算建议
   const suggestions = useMemo(() => {
     if (!query.trim()) {
-      // 显示热门搜索词
       return {
         popular: POPULAR_SEARCHES.slice(0, 5),
         titles: [],
@@ -41,13 +38,11 @@ export default function SearchSuggestions({
 
     const queryLower = query.toLowerCase();
 
-    // 匹配新闻标题
     const matchedTitles = allNews
       .filter((news) => news.title.toLowerCase().includes(queryLower))
       .slice(0, 5)
       .map((news) => news.title);
 
-    // 匹配热门搜索词
     const matchedPopular = POPULAR_SEARCHES.filter((search) =>
       search.toLowerCase().includes(queryLower)
     ).slice(0, 3);
@@ -67,12 +62,11 @@ export default function SearchSuggestions({
   return (
     <div
       className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-300 shadow-lg z-50 max-h-96 overflow-y-auto"
-      style={{ borderRadius: 0 }}
+      style={{ borderRadius: "8px" }}
       onMouseLeave={onClose}
     >
       {hasResults ? (
         <div>
-          {/* Popular searches */}
           {suggestions.popular.length > 0 && (
             <div className="border-b border-gray-200">
               <div className="px-3 py-2">
@@ -80,7 +74,7 @@ export default function SearchSuggestions({
                   <TrendingUp size={13} style={{ color: "#888" }} />
                   <span
                     className="text-xs font-bold uppercase tracking-wider"
-                    style={{ fontFamily: "Arial, sans-serif", color: "#888" }}
+                    style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#888" }}
                   >
                     Popular Searches
                   </span>
@@ -93,13 +87,13 @@ export default function SearchSuggestions({
                         onSelectSuggestion(search);
                         onClose();
                       }}
-                      className="flex items-center gap-2 px-2 py-1.5 text-left hover:bg-blue-50 transition-colors w-full"
-                      style={{ borderRadius: 0 }}
+                      className="flex items-center gap-2 px-2 py-1.5 text-left hover:bg-emerald-50 transition-colors w-full"
+                      style={{ borderRadius: "4px" }}
                     >
-                      <Search size={13} style={{ color: "#005b99" }} />
+                      <Search size={13} style={{ color: "#0d6e5f" }} />
                       <span
                         className="text-sm"
-                        style={{ fontFamily: "Arial, sans-serif", color: "#333" }}
+                        style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#333" }}
                       >
                         {search}
                       </span>
@@ -110,15 +104,14 @@ export default function SearchSuggestions({
             </div>
           )}
 
-          {/* Title suggestions */}
           {suggestions.titles.length > 0 && (
             <div>
               <div className="px-3 py-2">
                 <span
                   className="text-xs font-bold uppercase tracking-wider"
-                  style={{ fontFamily: "Arial, sans-serif", color: "#888" }}
+                  style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#888" }}
                 >
-                  News Titles
+                  Stories
                 </span>
                 <div className="flex flex-col gap-1 mt-2">
                   {suggestions.titles.map((title, idx) => (
@@ -128,19 +121,19 @@ export default function SearchSuggestions({
                         onSelectSuggestion(title);
                         onClose();
                       }}
-                      className="flex items-start gap-2 px-2 py-1.5 text-left hover:bg-blue-50 transition-colors w-full"
-                      style={{ borderRadius: 0 }}
+                      className="flex items-start gap-2 px-2 py-1.5 text-left hover:bg-emerald-50 transition-colors w-full"
+                      style={{ borderRadius: "4px" }}
                     >
                       <div
                         className="text-xs font-bold flex-shrink-0 mt-0.5"
-                        style={{ color: "#005b99" }}
+                        style={{ color: "#0d6e5f" }}
                       >
                         ◆
                       </div>
                       <span
                         className="text-sm leading-snug flex-1"
                         style={{
-                          fontFamily: "Georgia, 'Times New Roman', serif",
+                          fontFamily: "Fraunces, Georgia, serif",
                           color: "#333",
                         }}
                       >
@@ -157,7 +150,7 @@ export default function SearchSuggestions({
         <div className="px-3 py-4 text-center">
           <p
             className="text-sm"
-            style={{ fontFamily: "Arial, sans-serif", color: "#999" }}
+            style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#999" }}
           >
             No suggestions found
           </p>

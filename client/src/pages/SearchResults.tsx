@@ -18,30 +18,25 @@ export default function SearchResults() {
   const paginatedNews = filteredNews.slice(startIdx, startIdx + ITEMS_PER_PAGE);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#f5f5f5" }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#f7f5f1" }}>
       <TopBanner />
       <Header />
       <main className="flex-1">
         <div className="max-w-[1200px] mx-auto w-full px-4 py-8">
-          {/* Header */}
           <div className="mb-8">
             <h1
               className="text-3xl font-bold mb-2"
-              style={{ fontFamily: "Georgia, 'Times New Roman', serif", color: "#1a1a1a" }}
+              style={{ fontFamily: "Fraunces, Georgia, serif", color: "#1a2e28" }}
             >
               Search Results
             </h1>
-            <p
-              className="text-base"
-              style={{ fontFamily: "Arial, sans-serif", color: "#666" }}
-            >
+            <p className="text-base" style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#666" }}>
               {filteredNews.length > 0
                 ? `Found ${filteredNews.length} result${filteredNews.length !== 1 ? "s" : ""} for "${searchQuery}"`
                 : `No results found for "${searchQuery}"`}
             </p>
           </div>
 
-          {/* Results grid */}
           {filteredNews.length > 0 ? (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
@@ -49,7 +44,7 @@ export default function SearchResults() {
                   <div
                     key={item.id}
                     className="bg-white overflow-hidden hover:shadow-lg transition-shadow"
-                    style={{ borderRadius: 0 }}
+                    style={{ borderRadius: "10px" }}
                   >
                     <a href="#" className="block overflow-hidden mb-3">
                       <img
@@ -64,8 +59,8 @@ export default function SearchResults() {
                         <span
                           className="text-xs font-bold uppercase tracking-wider"
                           style={{
-                            fontFamily: "Arial, sans-serif",
-                            color: "#005b99",
+                            fontFamily: "DM Sans, Arial, sans-serif",
+                            color: "#0d6e5f",
                             letterSpacing: "0.05em",
                           }}
                         >
@@ -75,19 +70,18 @@ export default function SearchResults() {
                       {item.date && (
                         <p
                           className="text-xs mt-1 mb-2"
-                          style={{ fontFamily: "Arial, sans-serif", color: "#888" }}
+                          style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#888" }}
                         >
                           {item.date}
                         </p>
                       )}
-                      
-                      {/* Highlighted Title */}
+
                       <a
                         href="#"
-                        className="text-base font-bold leading-snug hover:text-blue-800 transition-colors block mb-2"
+                        className="text-base font-bold leading-snug hover:text-emerald-800 transition-colors block mb-2"
                         style={{
-                          fontFamily: "Georgia, 'Times New Roman', serif",
-                          color: "#1a1a1a",
+                          fontFamily: "Fraunces, Georgia, serif",
+                          color: "#1a2e28",
                         }}
                       >
                         <HighlightedText
@@ -97,11 +91,10 @@ export default function SearchResults() {
                         />
                       </a>
 
-                      {/* Highlighted Description/Excerpt */}
                       {item.description && (
                         <p
                           className="text-sm leading-relaxed"
-                          style={{ fontFamily: "Arial, sans-serif", color: "#555" }}
+                          style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#555" }}
                         >
                           <HighlightedText
                             text={getExcerpt(item.description, searchQuery, 120)}
@@ -115,14 +108,13 @@ export default function SearchResults() {
                 ))}
               </div>
 
-              {/* Pagination */}
               {totalPages > 1 && (
                 <div className="flex items-center justify-center gap-3">
                   <button
                     onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
                     disabled={currentPage === 0}
                     className="w-8 h-8 flex items-center justify-center border border-gray-300 bg-white hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                    style={{ borderRadius: 0 }}
+                    style={{ borderRadius: "6px" }}
                   >
                     <ChevronLeft size={15} />
                   </button>
@@ -134,7 +126,7 @@ export default function SearchResults() {
                         onClick={() => setCurrentPage(i)}
                         className="w-2 h-2 rounded-full transition-colors"
                         style={{
-                          backgroundColor: i === currentPage ? "#005b99" : "#cccccc",
+                          backgroundColor: i === currentPage ? "#0d6e5f" : "#cccccc",
                         }}
                       />
                     ))}
@@ -144,7 +136,7 @@ export default function SearchResults() {
                     onClick={() => setCurrentPage((p) => Math.min(totalPages - 1, p + 1))}
                     disabled={currentPage === totalPages - 1}
                     className="w-8 h-8 flex items-center justify-center border border-gray-300 bg-white hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                    style={{ borderRadius: 0 }}
+                    style={{ borderRadius: "6px" }}
                   >
                     <ChevronRight size={15} />
                   </button>
@@ -152,23 +144,17 @@ export default function SearchResults() {
               )}
             </>
           ) : (
-            <div
-              className="bg-white p-12 text-center"
-              style={{ borderRadius: 0 }}
-            >
-              <p
-                className="text-lg"
-                style={{ fontFamily: "Arial, sans-serif", color: "#666" }}
-              >
-                Try adjusting your search terms or browse our latest news.
+            <div className="bg-white p-12 text-center" style={{ borderRadius: "10px" }}>
+              <p className="text-lg" style={{ fontFamily: "DM Sans, Arial, sans-serif", color: "#666" }}>
+                Try adjusting your search terms or browse our latest rescue stories.
               </p>
               <a
                 href="/"
                 className="mt-4 inline-block px-6 py-2.5 text-white font-bold text-sm uppercase tracking-wider"
                 style={{
-                  fontFamily: "Arial, sans-serif",
-                  backgroundColor: "#005b99",
-                  borderRadius: 0,
+                  fontFamily: "DM Sans, Arial, sans-serif",
+                  backgroundColor: "#0d6e5f",
+                  borderRadius: "8px",
                 }}
               >
                 Back to Home
